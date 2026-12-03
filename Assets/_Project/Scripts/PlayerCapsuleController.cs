@@ -52,7 +52,7 @@ public class PlayerCapsuleController : MonoBehaviour
         // Update the powerup indicator position
         if (powerupIndicator != null)
         {
-            powerupIndicator.transform.position = transform.position + new Vector3(0, 0.5f, 0);
+            powerupIndicator.transform.position = transform.position + new Vector3(0, 2f, 0);
         }
 
         if (transform.position.y < -5)
