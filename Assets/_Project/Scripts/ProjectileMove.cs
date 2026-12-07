@@ -6,7 +6,7 @@ public class ProjectileMove : MonoBehaviour
     [SerializeField] private float speed = 20.0f;
     [SerializeField] private float lifetime = 5.0f;
     [SerializeField] private float knockbackForce = 20.0f;
-    [SerializeField] private float bound = 20.0f;
+    [SerializeField] private float bound = 15.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
