@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -75,14 +76,14 @@ public class GameManager : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Menu")
         {
-            SceneManager.LoadScene("Mech Arena");
+            SceneManager.LoadScene("Mech Arena Auditorium");
         }
         // set the game state to playing and reset the wave count
         isGamePlaying = true;
         spawnManager.SetGamePlaying(true);
         waveCount = 0;
         // Update the wave count text
-        waveCountText.text = "Wave: " + waveCount;
+        waveCountText.text = "Wave: " + waveCount + "/5" + Environment.NewLine + "Enemies Remaining: " + spawnManager.GetEnemyCount();
         // Hide Menu and Game Over UI elements
         gameOverText.gameObject.SetActive(false);
         winText.gameObject.SetActive(false);

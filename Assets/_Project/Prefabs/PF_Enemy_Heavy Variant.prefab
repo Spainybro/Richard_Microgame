@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -5663734933980135377, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: mass
-      value: 1.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -5663734933980135377, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: speed
@@ -30,7 +30,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2211977895749021930, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: m_Mass
-      value: 1.1
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: m_LocalPosition.x

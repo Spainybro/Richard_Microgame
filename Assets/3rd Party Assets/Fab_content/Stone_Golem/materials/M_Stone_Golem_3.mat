@@ -33,7 +33,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Stone_Golem
+  m_Name: M_Stone_Golem_3
   m_Shader: {fileID: -6465566751694194690, guid: 5f101cdb38c69924997ee181e51a99b3, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

@@ -74,6 +74,22 @@ PrefabInstance:
       propertyPath: speed
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2211977895749021930, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 2464179590078249271, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -136,11 +152,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4896990883465865581, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: m_Name
-      value: Enemy_Basic Variant
+      value: PF_Enemy_Basic Variant
       objectReference: {fileID: 0}
     - target: {fileID: 4896990883465865581, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
       propertyPath: m_TagString
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8514301732331594143, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}
+      propertyPath: m_WalkableMask
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2567514824217519511, guid: 0af26d6913551be42935eabcceba0cfd, type: 3}

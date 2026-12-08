@@ -27,6 +27,7 @@ public class PlayerCapsuleController : MonoBehaviour
     {
         controls = new InputSystem_Actions();
         playerRb = GetComponent<Rigidbody>();
+        
     }
 
     private void OnEnable()
@@ -67,27 +68,29 @@ public class PlayerCapsuleController : MonoBehaviour
         // Calculate movement direction based on input
         Vector3 moveDirection = new Vector3(0, 0, forwardInput).normalized;
         Vector3 rotation = new Vector3(0, rotateInput, 0);
-        // Move the player capsule
-        playerRb.transform.Translate(speed * Time.deltaTime * moveDirection);
-        // Rotate the player capsule
-        playerRb.transform.Rotate(rotationSpeed * Time.deltaTime * rotation);
+        if (playerRb != null)
+        {
+            // Apply movement and rotation to the player capsule
+            // Move the player capsule
+            playerRb.transform.Translate(speed * Time.deltaTime * moveDirection);
+            // Rotate the player capsule
+            playerRb.transform.Rotate(rotationSpeed * Time.deltaTime * rotation);
+        }
+        
     }
 
     
 
     private void OnCollisionEnter(Collision collision)
     {
+        Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
-            Rigidbody enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-            Vector3 awayFromPlayer = collision.gameObject.transform.position - transform.position;
-            enemyRb.AddForce(knockbackStrength * powerupMultiplier * awayFromPlayer, ForceMode.Impulse);
+            StartCoroutine(enemy.knockedBack(knockbackStrength * powerupMultiplier, transform.forward));
         }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
-            Rigidbody enemyRb = collision.gameObject.GetComponent<Rigidbody>();
-            Vector3 awayFromPlayer = collision.gameObject.transform.position - transform.position;
-            enemyRb.AddForce(awayFromPlayer * knockbackStrength, ForceMode.Impulse);
+            StartCoroutine(enemy.knockedBack(knockbackStrength, transform.forward));
         }
     }
 

@@ -13,6 +13,10 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private GameObject powerupPrefab;
     [SerializeField] private Transform[] powerupSpawnPoints;
       
+    public int GetEnemyCount()
+    {
+        return enemyCount;
+    }
     
     void SpawnEnemyWave(int enemiesToSpawn)
     {
@@ -29,6 +33,7 @@ public class SpawnManager : MonoBehaviour
         if (isGamePlaying)
         {
             enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
+            Debug.Log("Enemy Count: " + enemyCount);
             if (enemyCount == 0)
             {
                 gameManager.UpdateWaveCount();                

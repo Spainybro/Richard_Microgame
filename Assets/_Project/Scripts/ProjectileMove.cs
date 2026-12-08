@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ProjectileMove : MonoBehaviour
 {
@@ -8,42 +9,40 @@ public class ProjectileMove : MonoBehaviour
     [SerializeField] private float knockbackForce = 20.0f;
     [SerializeField] private float bound = 15.0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-        StartCoroutine(DestroyAfterLifetime());
-    }
+        Destroy(gameObject, lifetime);
+    }       
 
     // Update is called once per frame
     void Update()
     {
-
         transform.Translate(speed * Time.deltaTime * Vector3.forward);
 
-        if (transform.position.z > bound || transform.position.z < -bound)
+        if (transform.position.z > bound || 
+            transform.position.z < -bound || 
+            transform.position.x > bound ||
+            transform.position.x < -bound)
         {
             Destroy(gameObject);
         }
-        
     }
 
     void OnCollisionEnter(Collision collision)
     {
+        Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Rigidbody enemyRb = collision.gameObject.GetComponent<Rigidbody>();
+            Rigidbody enemyRb = enemy.GetComponent<Rigidbody>();
             if (enemyRb != null)
             {
-                Vector3 knockbackDirection = (collision.transform.position - transform.position).normalized;
-                enemyRb.AddForce(knockbackDirection * knockbackForce, ForceMode.Impulse);
+                StartCoroutine(enemy.knockedBack(knockbackForce, transform.forward));
             }
+        }
+        else if (collision.gameObject.layer == LayerMask.NameToLayer("Default"))
+        {
             Destroy(gameObject);
         }
     }
 
-    private IEnumerator DestroyAfterLifetime()
-    {
-        yield return new WaitForSeconds(lifetime);
-        Destroy(gameObject);
-    }
 }
