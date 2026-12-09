@@ -40,13 +40,14 @@ public class Enemy : MonoBehaviour
         Destroy(gameObject,2f);
     }
 
-    public IEnumerator knockedBack(float forceUpperbound, Vector3 direction)
+    public IEnumerator KnockedBack(float forceUpperbound, Vector3 direction)
     {
         agent.enabled = false;
         enemyRb.isKinematic = false;
         float RandForce = Random.Range(10, forceUpperbound);
         enemyRb.AddForce(direction * RandForce, ForceMode.Impulse);
         yield return new WaitForSeconds(0.5f);
+        enemyRb.linearVelocity = Vector3.zero;
         agent.enabled = true;
         enemyRb.isKinematic = true;
     }

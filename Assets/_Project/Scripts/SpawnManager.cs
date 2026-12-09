@@ -33,12 +33,16 @@ public class SpawnManager : MonoBehaviour
         if (isGamePlaying)
         {
             enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
-            Debug.Log("Enemy Count: " + enemyCount);
+            //Debug.Log("Enemy Count: " + enemyCount);
             if (enemyCount == 0)
             {
-                gameManager.UpdateWaveCount();                
+                gameManager.UpdateWaveCount();
                 SpawnEnemyWave(gameManager.GetWaveCount());
-                Instantiate(powerupPrefab, powerupSpawnPoints[Random.Range(0, powerupSpawnPoints.Length)].position, powerupPrefab.transform.rotation);
+                Instantiate(powerupPrefab, powerupSpawnPoints[Random.Range(0, powerupSpawnPoints.Length)].position + new Vector3(0, .5f, 0), powerupPrefab.transform.rotation);
+            }
+            else 
+            {
+                gameManager.UpdateEnemyCount(enemyCount);
             }
         }
         

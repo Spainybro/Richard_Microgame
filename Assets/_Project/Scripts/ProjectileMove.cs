@@ -36,7 +36,7 @@ public class ProjectileMove : MonoBehaviour
             Rigidbody enemyRb = enemy.GetComponent<Rigidbody>();
             if (enemyRb != null)
             {
-                StartCoroutine(enemy.knockedBack(knockbackForce, transform.forward));
+                StartCoroutine(enemy.KnockedBack(knockbackForce, transform.forward));
             }
         }
         else if (collision.gameObject.layer == LayerMask.NameToLayer("Default"))

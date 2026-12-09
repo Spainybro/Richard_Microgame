@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     private bool isGamePlaying = false;
     // UI text elements
     [SerializeField] private TextMeshProUGUI waveCountText;
+    [SerializeField] private TextMeshProUGUI EnemyCountText;
     [SerializeField] private TextMeshProUGUI gameOverText;
     [SerializeField] private TextMeshProUGUI winText;
     [SerializeField] private TextMeshProUGUI menuText;
@@ -36,10 +37,15 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void UpdateEnemyCount(int enemycount)
+    {
+        EnemyCountText.text = "Enemies Remaining: " + enemycount;
+    }
+
     public void UpdateWaveCount()
     {
         waveCount++;
-        waveCountText.text = "Wave: " + waveCount;
+        waveCountText.text = "Wave: " + waveCount + "/5";
     }
 
     public void GameOver()
@@ -83,7 +89,8 @@ public class GameManager : MonoBehaviour
         spawnManager.SetGamePlaying(true);
         waveCount = 0;
         // Update the wave count text
-        waveCountText.text = "Wave: " + waveCount + "/5" + Environment.NewLine + "Enemies Remaining: " + spawnManager.GetEnemyCount();
+        waveCountText.text = "Wave: " + waveCount + "/5";
+        EnemyCountText.text = "Enemies Remaining: " + spawnManager.GetEnemyCount() ;
         // Hide Menu and Game Over UI elements
         gameOverText.gameObject.SetActive(false);
         winText.gameObject.SetActive(false);

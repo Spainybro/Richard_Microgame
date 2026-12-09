@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/Scripts/Radial%20Progress/RadialProgress.uss?fileID=7433441132597879392&amp;guid=ba706683d79695845b5a2f2e536722db&amp;type=3#RadialProgress"/>
+    <Painter2DExample.RadialProgress name="RadialProgress" progress="50" focusable="false" style="height: 140px; width: 142px;"/>
+</ui:UXML>

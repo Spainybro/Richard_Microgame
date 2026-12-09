@@ -67,7 +67,7 @@ public class PlayerCapsuleController : MonoBehaviour
         float rotateInput = moveInput.x;
         // Calculate movement direction based on input
         Vector3 moveDirection = new Vector3(0, 0, forwardInput).normalized;
-        Vector3 rotation = new Vector3(0, rotateInput, 0);
+        Vector3 rotation = new(0, rotateInput, 0);
         if (playerRb != null)
         {
             // Apply movement and rotation to the player capsule
@@ -86,11 +86,11 @@ public class PlayerCapsuleController : MonoBehaviour
         Enemy enemy = collision.gameObject.GetComponent<Enemy>();
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
-            StartCoroutine(enemy.knockedBack(knockbackStrength * powerupMultiplier, transform.forward));
+            StartCoroutine(enemy.KnockedBack(knockbackStrength * powerupMultiplier, transform.forward));
         }
         else if (collision.gameObject.CompareTag("Enemy"))
         {
-            StartCoroutine(enemy.knockedBack(knockbackStrength, transform.forward));
+            StartCoroutine(enemy.KnockedBack(knockbackStrength, transform.forward));
         }
     }
 
