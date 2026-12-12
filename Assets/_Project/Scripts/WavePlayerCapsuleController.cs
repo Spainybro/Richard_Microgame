@@ -1,6 +1,9 @@
 using System.Collections;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerCapsuleController : MonoBehaviour
 {
@@ -16,6 +19,9 @@ public class PlayerCapsuleController : MonoBehaviour
     [SerializeField] private float powerupDuration = 7f;
     [SerializeField] private float powerupMultiplier = 25.0f;
     [SerializeField] private GameObject powerupIndicator;
+    private float powerupInverseElapsedTime;
+    [SerializeField] private TextMeshProUGUI powerUpTimeText;
+    [SerializeField] private Selectable powerUpSlider;
 
     [SerializeField] private GameObject projectileSpawnPos;
     [SerializeField] private GameObject projectilePrefab;
@@ -25,9 +31,9 @@ public class PlayerCapsuleController : MonoBehaviour
     // Awake is called once when the script instance is being loaded
     void Awake()
     {
+        gameObject.SetActive(true);
         controls = new InputSystem_Actions();
-        playerRb = GetComponent<Rigidbody>();
-        
+        playerRb = GetComponent<Rigidbody>();        
     }
 
     private void OnEnable()
@@ -59,7 +65,8 @@ public class PlayerCapsuleController : MonoBehaviour
         if (transform.position.y < -5)
         {
             gameManager.GameOver();
-            Destroy(playerRb);
+            controls.Player.Disable();
+            gameObject.SetActive(false);
         }
         // Read the Move action
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
@@ -77,6 +84,11 @@ public class PlayerCapsuleController : MonoBehaviour
             playerRb.transform.Rotate(rotationSpeed * Time.deltaTime * rotation);
         }
         
+        if(hasPowerup)
+        {
+            powerupInverseElapsedTime -= Time.deltaTime;
+            powerUpSlider.GetComponent<Slider>().value = powerupInverseElapsedTime / powerupDuration;
+        }
     }
 
     
@@ -99,6 +111,8 @@ public class PlayerCapsuleController : MonoBehaviour
         if (other.CompareTag("Powerup"))
         {
             hasPowerup = true;
+            powerupInverseElapsedTime = powerupDuration;
+            powerUpTimeText.gameObject.SetActive(true);
             Destroy(other.gameObject);
             powerupIndicator.SetActive(true);
             StartCoroutine(PowerupCountdownRoutine());
@@ -110,13 +124,20 @@ public class PlayerCapsuleController : MonoBehaviour
         yield return new WaitForSeconds(powerupDuration);
         hasPowerup = false;
         powerupIndicator.SetActive(false);
+        powerUpTimeText.gameObject.SetActive(false);
     }
+
+
+
 
     private IEnumerator ProjectileCooldown()
     {
         yield return new WaitForSeconds(projectileFireRate);
         canFireProjectile = true;
     }
+
+
+
 }
 
 

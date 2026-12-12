@@ -7,20 +7,24 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private InputSystem_Actions InputSystem_Actions;
+    [SerializeField] private GameObject PilotPlayer;
+    [SerializeField] private GameObject MechPlayer;
     // Track the current wave count
     private int waveCount = 0;
+    private int wavesCompleted = 0;
     private bool isGamePlaying = false;
     // UI text elements
     [SerializeField] private TextMeshProUGUI waveCountText;
-    [SerializeField] private TextMeshProUGUI EnemyCountText;
-    [SerializeField] private TextMeshProUGUI gameOverText;
+    [SerializeField] private TextMeshProUGUI EnemyCountText;    
     [SerializeField] private TextMeshProUGUI winText;
+    [SerializeField] private TextMeshProUGUI wavesCompleteText;
     [SerializeField] private TextMeshProUGUI menuText;
     [SerializeField] private TextMeshProUGUI quitText;
     // UI buttons
     [SerializeField] private Button startButton;
     [SerializeField] private Button menuButton;
     [SerializeField] private Button restartButton;
+    [SerializeField] private Button leaveMechButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private Button confirmQuitButton;
     [SerializeField] private Button cancelQuitButton;
@@ -28,14 +32,34 @@ public class GameManager : MonoBehaviour
     [SerializeField] private SpawnManager spawnManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        if (SceneManager.GetActiveScene().name != "Menu")
+        if (SceneManager.GetActiveScene().name == "Menu")
+        {
+            // Hide the wave count text and game over UI elements in the menu scene
+            waveCountText.gameObject.SetActive(false);
+            winText.gameObject.SetActive(false);
+            wavesCompleteText.gameObject.SetActive(false);
+            restartButton.gameObject.SetActive(false);
+            menuButton.gameObject.SetActive(false);
+            confirmQuitButton.gameObject.SetActive(false);
+            cancelQuitButton.gameObject.SetActive(false);
+            leaveMechButton.gameObject.SetActive(false);
+            quitText.gameObject.SetActive(false);
+            menuText.gameObject.SetActive(true);
+            quitButton.gameObject.SetActive(true);
+            startButton.gameObject.SetActive(true);
+        }
+        else
         {
             waveCountText.gameObject.SetActive(true);
             StartGame();
         }
     }
+    //public void GameStart()
+    //{        
+                            
+    //}
 
     public void UpdateEnemyCount(int enemycount)
     {
@@ -44,8 +68,20 @@ public class GameManager : MonoBehaviour
 
     public void UpdateWaveCount()
     {
+        wavesCompleted = waveCount;
+        if (wavesCompleted < 10) 
+        {
+        wavesCompleteText.text = "Waves Completed: 00" + wavesCompleted;
+        } else if (wavesCompleted < 100) 
+        {
+            wavesCompleteText.text = "Waves Completed: 0" + wavesCompleted;
+        }
+        else
+        {
+            wavesCompleteText.text = "Waves Completed: " + wavesCompleted;
+        }
         waveCount++;
-        waveCountText.text = "Wave: " + waveCount + "/5";
+        waveCountText.text = "Wave: " + waveCount;
     }
 
     public void GameOver()
@@ -53,30 +89,21 @@ public class GameManager : MonoBehaviour
         if (isGamePlaying)
         {
             isGamePlaying = false;
-            // set the game state to not playing and show the Game Over UI elements
-            spawnManager.SetGamePlaying(false);
-            gameOverText.gameObject.SetActive(true);
-            restartButton.gameObject.SetActive(true);
-            menuButton.gameObject.SetActive(true);
-        }
-    }
 
-    private void GameWin()
-    {
-        if (isGamePlaying)
-        {
             foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
             {
                 Destroy(enemy);
             }
-            isGamePlaying = false;
             // set the game state to not playing and show the Game Over UI elements
             spawnManager.SetGamePlaying(false);
+            waveCountText.gameObject.SetActive(false);
             winText.gameObject.SetActive(true);
+            wavesCompleteText.gameObject.SetActive(true);
+            leaveMechButton.gameObject.SetActive(true);
             restartButton.gameObject.SetActive(true);
             menuButton.gameObject.SetActive(true);
         }
-    }
+    }       
 
     public void StartGame()
     {
@@ -84,24 +111,31 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene("Mech Arena Auditorium");
         }
-        // set the game state to playing and reset the wave count
-        isGamePlaying = true;
-        spawnManager.SetGamePlaying(true);
-        waveCount = 0;
-        // Update the wave count text
-        waveCountText.text = "Wave: " + waveCount + "/5";
-        EnemyCountText.text = "Enemies Remaining: " + spawnManager.GetEnemyCount() ;
-        // Hide Menu and Game Over UI elements
-        gameOverText.gameObject.SetActive(false);
-        winText.gameObject.SetActive(false);
-        restartButton.gameObject.SetActive(false);
-        startButton.gameObject.SetActive(false);
-        quitButton.gameObject.SetActive(false);
-        menuButton.gameObject.SetActive(false);
-        confirmQuitButton.gameObject.SetActive(false);
-        cancelQuitButton.gameObject.SetActive(false);
-        menuText.gameObject.SetActive(false);
+        else
+        {
+            MechPlayer.SetActive(true);
+            // set the game state to playing and reset the wave count
+            isGamePlaying = true;
+            spawnManager.SetGamePlaying(true);
+            waveCount = 0;
+            // Update the wave count text
+            waveCountText.text = "Wave: " + waveCount;
+            EnemyCountText.text = "Enemies Remaining: " + spawnManager.GetEnemyCount();
+            // Hide Menu and Game Over UI elements
+            wavesCompleteText.gameObject.SetActive(false);
+            winText.gameObject.SetActive(false);
+            restartButton.gameObject.SetActive(false);
+            startButton.gameObject.SetActive(false);
+            quitButton.gameObject.SetActive(false);
+            menuButton.gameObject.SetActive(false);
+            confirmQuitButton.gameObject.SetActive(false);
+            leaveMechButton.gameObject.SetActive(false);
+            cancelQuitButton.gameObject.SetActive(false);
+            menuText.gameObject.SetActive(false);
+        }       
     }
+
+    //public void LeaveMech(){}
 
     public void MenuLoad()
     {
@@ -120,10 +154,19 @@ public class GameManager : MonoBehaviour
         quitText.gameObject.SetActive(true);
     }
 
-    public void RestartGame()
+    public void RestartGame() //need to rework to allow two player characters (The Mech & the 'Mech Pilot')
     {
-        // Reload the current scene to restart the game
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+       // MechPlayer.SetActive(true);
+       // MechPlayer.transform.position =  spawnManager.GetMechSpawnPoint().position;
+       SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ExitMech()
+    {
+        // Return controll to the player character and destroy the mech
+        MechPlayer.SetActive(false);
+        Debug.Log("Leaving Mech");
+
     }
 
     public void ConfirmQuit()
@@ -147,14 +190,5 @@ public class GameManager : MonoBehaviour
     {
         return waveCount;
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (waveCount > 5)
-        {
-            //Trigger Win Condition
-            GameWin();
-        }
-    }
+        
 }

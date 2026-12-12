@@ -10,6 +10,8 @@ public class SpawnManager : MonoBehaviour
     private bool isGamePlaying = false;
     private int enemyCount;    
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private Transform playerSpawnPoint;
+
     [SerializeField] private GameObject powerupPrefab;
     [SerializeField] private Transform[] powerupSpawnPoints;
       
@@ -17,7 +19,12 @@ public class SpawnManager : MonoBehaviour
     {
         return enemyCount;
     }
-    
+
+    public Transform GetMechSpawnPoint()
+    {
+        return playerSpawnPoint;
+    }
+
     void SpawnEnemyWave(int enemiesToSpawn)
     {
         for (int i = 0; i < enemiesToSpawn; i++)

@@ -1726,6 +1726,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c465b22467b7e1146813ed79b6d75514, type: 3}
+--- !u!114 &4113805478731736839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1996632367486026532, guid: c465b22467b7e1146813ed79b6d75514, type: 3}
+  m_PrefabInstance: {fileID: 4113805478731736838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &7305732181041295649
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2052,6 +2063,10 @@ PrefabInstance:
       propertyPath: waveCountText
       value: 
       objectReference: {fileID: 1813035793}
+    - target: {fileID: 4321996803373698791, guid: 1d31278088b98e241900b3dfb39239b3, type: 3}
+      propertyPath: EnemyCountText
+      value: 
+      objectReference: {fileID: 4113805478731736839}
     - target: {fileID: 4321996803373698791, guid: 1d31278088b98e241900b3dfb39239b3, type: 3}
       propertyPath: cancelQuitButton
       value: 

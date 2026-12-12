@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -6,6 +7,7 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float speed = 3.0f;
     [SerializeField] private float mass = 1.0f;
+    [SerializeField] private float boundaryLimit = 20.0f;
     private Rigidbody enemyRb;
     private GameObject player;
 
@@ -22,14 +24,19 @@ public class Enemy : MonoBehaviour
     }
 
     void Update()
-    {       
-        
-        agent.SetDestination(player.transform.position);
+    {
+        if (agent.isOnNavMesh && agent.enabled)
+        {
+            agent.SetDestination(player.transform.position);
+        }else if(agent.enabled)
+        {
+            transform.Translate(speed * speed * Time.deltaTime * Vector3.down);
+        }
 
         transform.LookAt(new Vector3(player.transform.position.x, transform.position.y, player.transform.position.z));
 
-        if (transform.position.y < -5||transform.position.y > 20||transform.position.z > 15||transform.position.z < -15||transform.position.x > 15||transform.position.x < -15)
-        {
+        if (transform.position.y < -5||transform.position.y > 15||transform.position.z > boundaryLimit||transform.position.z < -boundaryLimit||transform.position.x > boundaryLimit||transform.position.x < -boundaryLimit)
+        {               
             Destroyed();
         }
     }
@@ -47,8 +54,10 @@ public class Enemy : MonoBehaviour
         float RandForce = Random.Range(10, forceUpperbound);
         enemyRb.AddForce(direction * RandForce, ForceMode.Impulse);
         yield return new WaitForSeconds(0.5f);
-        enemyRb.linearVelocity = Vector3.zero;
-        agent.enabled = true;
-        enemyRb.isKinematic = true;
+        if (agent != null && enemyRb != null)
+        {
+            agent.enabled = true;
+            enemyRb.isKinematic = true;
+        }            
     }
 }

@@ -129,7 +129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileMove
   speed: 20
   lifetime: 5
-  knockbackForce: 50
+  knockbackForce: 10
   bound: 20
 --- !u!54 &-5376198346151321321
 Rigidbody:
